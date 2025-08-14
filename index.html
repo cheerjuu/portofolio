@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Saya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Body & umum */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(140deg, #6a6081, #1a0841);
+            text-align: center;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        nav {
+        background: linear-gradient(90deg, #6a6081, #1a0841);
+        padding: 15px;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+    }
+
+    nav button {
+        background: rgba(255, 255, 255, 0.15);
+        border: none;
+        padding: 10px 20px;
+        margin: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 30px;
+        color: #ffffff;
+        transition: all 0.3s ease;
+    }
+
+    /* Hover tombol lebih menarik */
+    nav button:hover {
+        background: linear-gradient(90deg, #cea3ff, #6a82fb);
+        box-shadow: 0px 0px 10px rgba(126, 255, 233, 0.6);
+        transform: scale(1.08);
+        }
+
+        /* Halaman */
+        .page {
+            display: none;
+            padding: 30px 15px;
+            min-height: calc(100vh - 60px); /* biar full layar minus navbar */
+            box-sizing: border-box;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Foto profil */
+        .profil-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-top: 20px;
+    padding: 5px; /* ruang untuk border gradient */
+    background: linear-gradient(135deg, #ff7eb3, #6a82fb, #a18cd1);
+    box-shadow: 0px 0px 20px rgba(106, 130, 251, 0.6);
+    animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* Animasi glow lembut */
+@keyframes glowPulse {
+    0% {
+        box-shadow: 0px 0px 20px rgba(106, 130, 251, 0.6);
+    }
+    50% {
+        box-shadow: 0px 0px 35px rgba(255, 126, 179, 0.8);
+    }
+    100% {
+        box-shadow: 0px 0px 20px rgba(106, 130, 251, 0.6);
+    }
+}
+
+
+        h1, h2 {
+            color: #ffffff;
+        }
+
+        p {
+            max-width: 600px;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+        /* Hobi */
+        .hobi-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .hobi-card {
+            background: #fff;
+            padding: 15px;
+            width: 250px;
+            border-radius: 12px;
+            border-top: 5px solid;
+            border-image-slice: 1;
+            box-shadow: 0px 6px 12px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        
+        .hobi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 8px 18px rgba(0,0,0,0.15);
+        }
+
+        .hobi-card img {
+    width: 100%;
+    border-radius: 10px;
+    padding: 4px; /* ruang untuk border gradient */
+    background: linear-gradient(135deg, #ff7eb3, #6a82fb, #a18cd1);
+    box-shadow: 0px 0px 15px rgba(106, 130, 251, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hobi-card img:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 0px 25px rgba(255, 126, 179, 0.7);
+}
+
+        .hobi-card p {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigasi -->
+    <nav>
+        <button onclick="showPage('page1')">Tentang Saya</button>
+        <button onclick="showPage('page2')">Hobi</button>
+    </nav>
+
+    <!-- Page 1: Perkenalan -->
+    <section id="page1" class="page active">
+        <img src="proffjuu.jpg" alt="Foto Profil" class="profil-img">
+        <h1>Halo, Saya Junior</h1>
+        <p>
+            Saya seorang yang antusias dalam teknologi, desain, dan seni. 
+            Senang belajar hal baru dan berbagi pengetahuan dengan orang lain.
+            Web ini adalah tempat saya berbagi cerita dan minat saya.
+        </p>
+    </section>
+
+    <!-- Page 2: Hobi -->
+    <section id="page2" class="page">
+        <h2>Hobi Saya</h2>
+        <div class="hobi-container">
+            <div class="hobi-card">
+                <img src="juutarjat.jpg" alt="Hobi 1">
+                <p>Tarung Derajat – Hobi sekaligus kebutuhan untuk membela diri saat ada bahaya di jalanan.</p>
+            </div>
+            <div class="hobi-card">
+                <img src="juubasket.jpg" alt="Hobi 2">
+                <p>Basket – Membuat hidup saya berwarna, bcs pren pren nya sangat asik dan permainannya juga seru.</p>
+            </div>
+            <div class="hobi-card">
+                <img src="juuroblox.jpg" alt="Hobi 3">
+                <p>Bermain Game – Dapat menghilangkan stres, tapi tetep jangan berlebihan.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll(".page");
+            pages.forEach(page => page.classList.remove("active"));
+            document.getElementById(pageId).classList.add("active");
+        }
+    </script>
+</body>
+</html>
